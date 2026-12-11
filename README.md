@@ -69,8 +69,9 @@ everything except `omni_kubeconfig` (which mints cluster-admin credentials), and
 
 ## Usage
 
-Create an Omni service account (`omnictl serviceaccount create mcp`) and pass its credentials to the server
+Create an Omni service account (`omnictl serviceaccount create --role=Reader mcp`) and pass its credentials to the server
 through `OMNI_ENDPOINT` and `OMNI_SERVICE_ACCOUNT_KEY`.
+The role of the service account is the upper limit of what the server can do in Omni, whatever the policy allows.
 Template file references (like patch files) are resolved relative to, and confined to, the server's working directory.
 
 > [!IMPORTANT]
